@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .slide-up-fade {
+            animation: slideUpFade 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body class="bg-zinc-800 flex items-center justify-center h-screen">
+
+    <div class="w-full max-w-md p-6 bg-zinc-900 rounded-xl text-white shadow-lg slide-up-fade">
+        <h1 class="text-3xl font-bold mb-6 text-center animate-bounce">Sign Up</h1>
+        <form action="/create" method="post" class="flex flex-col gap-4">
+
+            <input class="px-3 py-2 rounded-md outline-none bg-transparent border border-zinc-700 placeholder-zinc-400 transition-all duration-300 hover:border-blue-500 focus:border-blue-500 slide-up-fade delay-100" 
+                   type="text" name="username" placeholder="Username">
+            
+            <input class="px-3 py-2 rounded-md outline-none bg-transparent border border-zinc-700 placeholder-zinc-400 transition-all duration-300 hover:border-blue-500 focus:border-blue-500 slide-up-fade delay-200" 
+                   type="text" name="name" placeholder="Full Name">
+            
+            <input class="px-3 py-2 rounded-md outline-none bg-transparent border border-zinc-700 placeholder-zinc-400 transition-all duration-300 hover:border-blue-500 focus:border-blue-500 slide-up-fade delay-300" 
+                   type="email" name="email" placeholder="Email">
+            
+            <input class="px-3 py-2 rounded-md outline-none bg-transparent border border-zinc-700 placeholder-zinc-400 transition-all duration-300 hover:border-blue-500 focus:border-blue-500 slide-up-fade delay-400" 
+                   type="password" name="password" placeholder="Password">
+            
+            <input class="px-3 py-2 rounded-md outline-none bg-transparent border border-zinc-700 placeholder-zinc-400 transition-all duration-300 hover:border-blue-500 focus:border-blue-500 slide-up-fade delay-500" 
+                   type="number" name="age" placeholder="Age">
+            
+            <input type="submit" value="Sign Up" 
+                   class="px-4 py-2 bg-blue-600 rounded-md hover:bg-blue-700 cursor-pointer mt-2 transition-all duration-300 slide-up-fade delay-600">
+        </form>
+
+        <p class="text-zinc-400 mt-4 text-center slide-up-fade delay-700">
+            Already have an account? 
+            <a href="/login" class="text-blue-500 hover:underline">Sign In</a>
+        </p>
+    </div>
+
+</body>
+</html>

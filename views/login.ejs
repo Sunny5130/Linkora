@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .slide-up-fade {
+            animation: slideUpFade 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body class="bg-zinc-800 flex items-center justify-center h-screen">
+
+    <div class="w-full max-w-md p-6 bg-zinc-900 rounded-xl text-white shadow-lg slide-up-fade">
+        <h1 class="text-3xl font-bold mb-6 text-center animate-bounce">Sign In</h1>
+        <form action="/login" method="post" class="flex flex-col gap-4">
+
+            <input class="px-3 py-2 rounded-md outline-none bg-transparent border border-zinc-700 placeholder-zinc-400 transition-all duration-300 hover:border-blue-500 focus:border-blue-500 slide-up-fade delay-100" 
+                   type="text" name="email" placeholder="email">
+            
+            <input class="px-3 py-2 rounded-md outline-none bg-transparent border border-zinc-700 placeholder-zinc-400 transition-all duration-300 hover:border-blue-500 focus:border-blue-500 slide-up-fade delay-200" 
+                   type="password" name="password" placeholder="Password">
+            
+            <input type="submit" value="Sign In" 
+                   class="px-4 py-2 bg-blue-600 rounded-md hover:bg-blue-700 cursor-pointer mt-2 transition-all duration-300 slide-up-fade delay-300">
+        </form>
+
+        <p class="text-zinc-400 mt-4 text-center slide-up-fade delay-400">
+            Don't have an account? 
+            <a href="/" class="text-blue-500 hover:underline">Sign Up</a>
+        </p>
+    </div>
+
+</body>
+</html>
