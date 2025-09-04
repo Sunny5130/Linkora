@@ -14,7 +14,7 @@ app.use(cookieParser());
 
 
 app.get("/",(req,res)=>{
-    res.render('create');
+    res.render('login');
 });
 
 app.post("/create",async(req,res)=>{
@@ -40,8 +40,8 @@ app.post("/create",async(req,res)=>{
     })
 });
 
-app.get("/login",(req,res)=>{
-    res.render('login');
+app.get("/create",(req,res)=>{
+    res.render('create');
 });
 
 app.post("/login",async(req,res)=>{
@@ -49,6 +49,7 @@ app.post("/login",async(req,res)=>{
         let user= await userModel.findOne({email:email});//esse hum user ko dhundenge
         if(!user)res.send("Email is not registered");
         const match= await bcrypt.compare(password,user.password);
+        
         if(match){
              let token=jwt.sign({email:email, userid:user._id,},"Secreate_key");
             res.cookie("token",token);
@@ -66,10 +67,11 @@ app.post("/login",async(req,res)=>{
 //------------------------------------middleware for checking protected route ----------------//
 //yaha profile route protected hai if hame isper jana hai toh pahle login hue hone chaiye isliye humne isme middleware lagaya hai-------// 
 app.get("/profile",isloggedin,async(req,res)=>{
-    let user=await userModel.findOne({email:req.user.email}).populate("posts");;
-    console.log(req.user);
+    let posts=await postModel.find().populate("user");
+    let user = await userModel.findOne({ email: req.user.email });
+    console.log(posts);
     // res.send("You can see this page becuase you are logged in");
-    res.render('profile',{user});
+    res.render('profile',{posts,user});
 });
 
 //like   route like karwane ke liye ----------------
@@ -123,7 +125,7 @@ function isloggedin(req,res,next){
 //-------------------logout route----------//
 app.get("/logout",(req,res)=>{
     res.cookie("token","");
-    res.redirect("/login");
+    res.redirect("/");
 });
 
 app.listen(3000,()=>{

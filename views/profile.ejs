@@ -6,24 +6,33 @@
   <title>Profile</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-zinc-900 text-white relative min-h-screen">
+<body class="bg-zinc-900 text-white relative min-h-screen transition-colors duration-500" id="mainBody">
 
-  <!-- Logout Button (Top-Right Corner) -->
-  <a 
-    href="/logout" 
-    class="absolute top-4 right-4 px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg shadow-md transition">
-    Logout
-  </a>
+  <!-- Top Right Buttons -->
+  <div class="absolute top-4 right-4 flex gap-3">
+    <!-- Theme Toggle -->
+    <button 
+      id="themeToggle"
+      class="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white font-semibold rounded-lg shadow-md transition">
+      🌙 Dark
+    </button>
 
-  <div class="w-full h-screen p-6">
-    <p class="text-lg">Welcome, <%= user.name %></p>
+    <!-- Logout -->
+    <a 
+      href="/logout" 
+      class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg shadow-md transition">
+      Logout
+    </a>
+  </div>
 
+  <div class="w-full p-6">
+    <h2 class="text-2xl font-bold text-green-400">Welcome, <%= user.username %> 👋</h2>
     <h5 class="mt-4 text-xl">You can create a post</h5>
 
     <!-- Post Form -->
     <form action="/post" method="POST" class="mt-4">
       <textarea 
-        name="content" name="content" id="content" rows="4" placeholder="Write your post here..."
+        name="content" id="content" rows="4" placeholder="Write your post here..."
         class="w-1/2 p-3 rounded-lg text-white border-2 border-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-400 outline-none transition bg-zinc-800"
         required></textarea>
       <br>
@@ -34,40 +43,84 @@
       </button>
     </form>
 
-   <div class="posts mt-10">
-  <h3 class="text-zinc-300 text-xl font-semibold">Your Posts</h3>
+    <!-- Posts Section -->
+    <div class="posts mt-10">
+      <h3 class="text-zinc-300 text-xl font-semibold">Your Posts</h3>
 
-  <!-- Post container
-  <div class="postcontainer mt-5 space-y-4">
-    <div class="post w-1/2 rounded-md border-[1px] p-4 rounded-md border-2 border-zinc-600 bg-zinc-800">
-      <h4 class="font-bold text-blue-400">@someusername</h4>
-      <p class="text-small tracking-tight">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      <div class="btns flex mt-5 gap-4" >
-        <a class="text-blue-500">Like</a>
-        <a class="text-blue-500">Edit</a>
+      <!-- Main container of uploaded posts -->
+      <div class=" postcontainer mt-5 space-y-4" >
+        <% posts.slice().reverse().forEach(function(post){ %>
+          <div class="post w-1/2 p-4 rounded-md border border-zinc-600 bg-zinc-800">
+            
+            <!-- Username -->
+            <h4 class="font-bold text-blue-400 mb-2">
+              @<%= post.user ? post.user.username : "Unknown User" %>
+            </h4>
+
+            <!-- Post Content -->
+            <p class="text-sm tracking-tight"><%= post.content %></p>
+
+            <!-- Likes count -->
+            <small class="mt-2 inline-block text-gray-400">
+              <%= post.likes ? post.likes.length : 0 %> likes
+            </small>
+
+            <!-- Action Buttons -->
+            <div class="btns flex gap-4 mt-3">
+              <% if (post.user) { %>
+                <a class="text-blue-500 hover:underline" href="/like/<%= post._id %>">
+                  <%= post.likes && post.likes.indexOf(user._id) !== -1 ? "unlike" : "like" %>
+                </a>
+              <% } else { %>
+                <span class="text-gray-500">like</span>
+              <% } %>
+
+
+              
+              <!-- <a class="text-yellow-400 hover:underline" href="/edit/<%#= post._id %>">edit</a> -->
+               <% if (post.user && post.user._id.toString() === user._id.toString()) { %>
+  <a class="text-yellow-400 hover:underline" href="/edit/<%= post._id %>">edit</a>
+<% } %>
+
+              
+            </div>
+          </div>
+        <% }) %>
       </div>
-    </div> -->
-
-
-    <!-- Main container of uplaoding -->
-  <div class="postcontainer mt-5">
-    <% user.posts.reverse().forEach(function(post){ %>
-      <div class="post w-1/3 p-4 mb-4 rounded-md border-[1px] border-zinc-600">
-        <h4 class="text-blue-500 mb-2">@<%= user.username %></h4>
-        <p class="text-sm tracking-tight"><%= post.content %></p>
-        <small class="mt-2 inline-block "><%=post.likes.length %> likes</small>     <!-- post ke total like print karwane ke liye-->
-        <div class="btns flex gap-4 mt-1">
-          <a class="text-blue-500" href="/like/<%= post._id  %>">
-            <%= post.likes.indexOf(user._id) ? "unlike":"like" %>    <!-- age post per click karte ager userid hai like mai toh hei unlike or doubare karne perlike-->
-          </a>
-          <a class="text-zinc-600" href="/edit/<%= post._id %>">edit</a>
-        </div>
-      </div>
-    <% }) %>
-
+      
+    </div>
   </div>
 
-  </div>
+  <!-- Theme Toggle Script -->
+  <script>
+    const btn = document.getElementById("themeToggle");
+    const body = document.getElementById("mainBody");
+
+    // Load theme from localStorage
+    if (localStorage.bgTheme === "light") {
+      body.classList.remove("bg-zinc-900", "text-white");
+      body.classList.add("bg-gray-100", "text-black");
+      btn.textContent = "☀️ Light";
+    } else {
+      body.classList.add("bg-zinc-900", "text-white");
+      btn.textContent = "🌙 Dark";
+    }
+
+    // Toggle theme
+    btn.addEventListener("click", () => {
+      if (body.classList.contains("bg-zinc-900")) {
+        body.classList.remove("bg-zinc-900", "text-white");
+        body.classList.add("bg-gray-100", "text-black");
+        btn.textContent = "☀️ Light";
+        localStorage.bgTheme = "light";
+      } else {
+        body.classList.remove("bg-gray-100", "text-black");
+        body.classList.add("bg-zinc-900", "text-white");
+        btn.textContent = "🌙 Dark";
+        localStorage.bgTheme = "dark";
+      }
+    });
+  </script>
+
 </body>
 </html>
-
